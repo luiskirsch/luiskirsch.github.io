@@ -85,3 +85,10 @@ p{max-width:100%}
 #frames button:hover{color:white}
 #frames output{width:min(58vw,310px);font:clamp(10px,1.1vw,13px) monospace;letter-spacing:.04em;text-transform:uppercase}
 @media(max-height:550px){#galeria figure img{max-height:42dvh;width:min(100%,67.2dvh)}}
+.tools{display:flex;align-items:center;gap:clamp(2px,1vw,18px)}
+#sound{display:grid;place-items:center;width:42px;height:42px;color:#a1adb9}
+#sound svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#sound[aria-pressed=true]{color:var(--gold);filter:drop-shadow(0 0 5px #d49b4b66)}
+#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
+#sound:hover{color:var(--gold)}
+@media(max-width:400px),(max-height:400px){.lang button{padding-inline:4px}.tools{gap:0}#sound{width:34px;height:34px}.brand{letter-spacing:.08em}}

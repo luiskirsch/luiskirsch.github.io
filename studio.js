@@ -101,3 +101,56 @@ if (panels.length) {
     if (Math.abs(delta) > 45) displayShot(delta < 0 ? 1 : -1);
   });
 }
+
+const sound = document.querySelector('#sound');
+if (sound) {
+  const music = document.querySelector('#music');
+  let context, gain, attempt = 0;
+
+  function describeSound() {
+    const english = document.documentElement.lang === 'en';
+    sound.setAttribute('aria-label', english ? 'Soundtrack' : 'Trilha sonora');
+    sound.title = english ? 'Soundtrack' : 'Trilha sonora';
+  }
+  describeSound();
+  buttons.forEach(button => button.addEventListener('click', describeSound));
+
+  function silence() {
+    attempt++;
+    music.muted = true;
+    music.pause();
+    sound.setAttribute('aria-pressed', 'false');
+    sound.removeAttribute('aria-busy');
+  }
+
+  sound.onclick = async () => {
+    if (!music.muted) return silence();
+    const current = ++attempt;
+    try {
+      if (!context) {
+        context = new AudioContext();
+        gain = context.createGain();
+        context.createMediaElementSource(music).connect(gain).connect(context.destination);
+        music.src = music.dataset.src;
+      }
+      gain.gain.cancelScheduledValues(context.currentTime);
+      gain.gain.setValueAtTime(0, context.currentTime);
+      music.muted = false;
+      sound.setAttribute('aria-busy', 'true');
+      await Promise.all([context.resume(), music.play()]);
+      if (current !== attempt) return;
+      const now = context.currentTime;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.38, now + 2);
+      sound.setAttribute('aria-pressed', 'true');
+      sound.removeAttribute('aria-busy');
+      describeSound();
+    } catch {
+      if (current !== attempt) return;
+      silence();
+      sound.title = document.documentElement.lang === 'en' ? 'Retry audio' : 'Tentar novamente';
+      music.load();
+    }
+  };
+  addEventListener('pagehide', silence);
+}
