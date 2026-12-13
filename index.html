@@ -12,21 +12,20 @@
 <meta property="og:image" content="https://preludiojogos.com/assets/ostrov-hero.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://preludiojogos.com/">
-<link rel="icon" href="/assets/mark.svg">
-<link rel="stylesheet" href="/studio.css">
-<script defer src="/studio.js"></script>
+<link rel="icon" href="/assets/preludio-logo.png">
+<link rel="stylesheet" href="/studio.css?v=2">
+<script defer src="/studio.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="steam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor"/><g stroke="#30261d" fill="none"><path stroke-width="3" d="M0 12 8 16 16 8"/><circle cx="8" cy="16" r="3" stroke-width="1.5"/><circle cx="16" cy="8" r="4" stroke-width="2" fill="currentColor"/><circle cx="16" cy="8" r="2" fill="#30261d"/></g></symbol></svg>
-<header><div class="wrap bar">
-<a class="brand" href="/"><img width="40" height="40" src="/assets/preludio-logo.png" onerror="this.onerror=null;this.src='/assets/mark.svg'" alt="">PRELÚDIO STUDIO</a>
-<nav><a href="#jogos" data-en="Games">Jogos</a><a href="#sobre" data-en="About">Sobre</a><a href="#galeria" data-en="Gallery">Galeria</a><a href="#contato" data-en="Contact">Contato</a></nav>
+<header><div class="bar">
+<a class="brand" href="/"><img width="40" height="40" src="/assets/preludio-logo.png" alt="">PRELÚDIO STUDIO</a>
+<nav><a href="#jogos" data-en="Game">Jogo</a><a href="#sobre" data-en="About">Sobre</a><a href="#galeria" data-en="Gallery">Galeria</a><a href="mailto:contato@preludiojogos.com" data-en="Contact">Contato</a></nav>
 <div class="lang"><button lang="pt-BR">PT</button> | <button lang="en">EN</button></div>
-<a class="cta steam"><svg aria-hidden="true"><use href="#steam"/></svg><span data-en="Coming soon on Steam">Em breve na Steam</span></a>
 </div></header>
 <main>
-<section id="jogos"><div class="wrap">
-<span class="label" data-en="Prelúdio Studio presents">Prelúdio Studio apresenta</span>
+<section id="jogos"><div>
+
 <h1>OSTROV</h1>
 <div class="date" data-en="Severny Outpost — 14.12.2003">Posto Severny — 14.12.2003</div>
 <h2 data-en="A first-person thriller in the Arctic">Um thriller em primeira pessoa no Ártico</h2>
@@ -34,20 +33,19 @@
 <div class="actions"><a class="cta steam"><svg aria-hidden="true"><use href="#steam"/></svg><span data-en="Coming soon on Steam">Em breve na Steam</span></a>
 <a class="cta" href="#galeria" data-en="View gallery">Ver galeria</a></div>
 </div></section>
-<section class="wrap block" id="sobre">
+<section hidden id="sobre">
 <h2 data-en="Your watch begins at 22:00">A vigilância começa às 22:00</h2>
 <div class="grid">
-<article><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="17"/><circle cx="30" cy="30" r="8"/><path d="M30 0v60M0 30h60M30 30 49 11"/><circle cx="39" cy="18" r="2" fill="currentColor"/></svg><h3 data-en="Analog surveillance">Vigilância analógica</h3><p data-en="Check radar and transponder readings. Raise your binoculars and hail the crew over VHF radio.">Confira o radar e o transponder. Use o binóculo e chame a tripulação pelo rádio VHF.</p></article>
-<article><svg viewBox="0 0 60 60"><path d="M2 30Q30 -7 58 30Q30 67 2 30ZM30 3v12m0 30v12"/><circle cx="30" cy="30" r="13"/><circle cx="30" cy="30" r="5" fill="currentColor"/></svg><h3 data-en="Psychological pressure">Pressão psicológica</h3><p data-en="Your orders are classified. The FSB is watching every decision you make.">Suas ordens são sigilosas. A FSB acompanha cada decisão que você toma.</p></article>
-<article><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M30 4v6m0 40v6M4 30h6m40 0h6M15 21l15 9V12"/></svg><h3 data-en="Arctic night, 2003">Atmosfera ártica 2003</h3><p data-en="Work from 22:00 to 06:00 among the steel and aging instruments of a Soviet-era outpost.">Das 22:00 às 06:00, seu mundo se resume ao aço e aos instrumentos de um posto soviético.</p></article>
+<article><h3 data-en="Analog surveillance">Vigilância analógica</h3><p data-en="Check radar and transponder readings. Raise your binoculars and hail the crew over VHF radio.">Confira o radar e o transponder. Use o binóculo e chame a tripulação pelo rádio VHF.</p></article>
+<article><h3 data-en="Psychological pressure">Pressão psicológica</h3><p data-en="Your orders are classified. The FSB is watching every decision you make.">Suas ordens são sigilosas. A FSB acompanha cada decisão que você toma.</p></article>
+<article><h3 data-en="Arctic night, 2003">Atmosfera ártica 2003</h3><p data-en="Work from 22:00 to 06:00 among the steel and aging instruments of a Soviet-era outpost.">Das 22:00 às 06:00, seu mundo se resume ao aço e aos instrumentos de um posto soviético.</p></article>
 </div></section>
-<section class="wrap block" id="galeria"><h2 data-en="Gallery">Galeria</h2>
-<div class="grid shots">
-<figure><img loading="lazy" src="/assets/shot-01.jpg" alt="OSTROV 01"></figure>
-<figure><img loading="lazy" src="/assets/shot-02.jpg" alt="OSTROV 02"></figure>
-<figure><img loading="lazy" src="/assets/shot-03.jpg" alt="OSTROV 03"></figure>
+<section hidden id="galeria"><h2 data-en="Gallery">Galeria</h2>
+<div class="shots">
+<figure><img src="/assets/ostrov-hero.jpg" alt="OSTROV 01"></figure><div id="frames"></div>
+
+
 </div></section>
-</main>
-<footer class="wrap block" id="contato"><p data-en="Prelúdio Studio is an independent studio creating atmospheric thrillers and original narrative experiences.">Prelúdio Studio é um estúdio independente dedicado a thrillers atmosféricos e experiências narrativas autorais.</p>
-<a href="mailto:contato@preludiojogos.com">contato@preludiojogos.com</a><small>© 2026 Prelúdio Studio</small></footer>
+<section id="estudio" hidden><h2>Prelúdio Studio</h2><p data-en="Prelúdio Studio is an independent studio creating atmospheric thrillers and original narrative experiences.">Prelúdio Studio é um estúdio independente dedicado a thrillers atmosféricos e experiências narrativas autorais.</p></section></main>
+<footer><a href="#estudio" data-en="The studio">O estúdio</a><small>© 2026 Prelúdio Studio</small><a href="mailto:contato@preludiojogos.com">contato@preludiojogos.com</a></footer>
 </body></html>

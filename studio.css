@@ -1,61 +1,81 @@
 ﻿*{box-sizing:border-box}
-:root{--amber:#d49b4b;--line:#24313c;color:#e4e7ea;background:#090f15;font:16px/1.5 Arial,sans-serif}
+:root{--gold:#dca459;--edge:8vw;color:#eeeae1;background:#070a0d;font:16px/1.5 Arial,sans-serif}
 body,h1,h2,h3,p,figure{margin:0}
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding:0 var(--edge);isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+linear-gradient(0deg,#05090e 2%,#060b10ed 8%,transparent 32%,transparent 76%,#05090ec9),
+linear-gradient(90deg,#070c12 3%,#080e15 37%,transparent 65%),
+url(/assets/ostrov-hero.jpg) 70% 15%/cover no-repeat,radial-gradient(ellipse at 72% 28%,#394655,#070c12 65%)}
 a,button{color:inherit;text-decoration:none}
-a[href]:hover,button:hover{color:var(--amber)}
-.wrap{width:min(80%,1260px);margin:auto}
-header,#jogos{border-bottom:1px solid var(--line)}
-header{background:#0c131b}
-.bar,.brand,nav,.actions,.cta,.lang{display:flex;align-items:center}
-.bar{min-height:76px;gap:24px}
-.brand{gap:10px;font-size:18px;letter-spacing:.12em;color:#f0ebdf}
-nav{margin:auto;gap:26px;color:#a7b1ba}
-.bar,.cta,.label,h2,h3,.date{text-transform:uppercase;font-weight:600}
-nav,.lang{font-size:13px;letter-spacing:.04em}
-.lang{color:#51606e}
-button{background:none;border:0;font:inherit;cursor:pointer;color:#95a2ae;padding:10px 7px}
+button{background:none;border:0;font:inherit;cursor:pointer;padding:7px}
+a[href]:hover,button:hover,[aria-current]{color:var(--gold)}
+.bar,.brand,nav,.actions,.cta,.lang,footer{display:flex;align-items:center}
+.bar,footer{justify-content:space-between}
+.bar{height:clamp(66px,12vh,118px)}
+.brand{gap:14px;font-size:clamp(14px,1.25vw,20px);letter-spacing:.16em}
+.brand img{width:clamp(40px,4vw,68px);height:auto}
+nav{gap:3vw;color:#d2d5d9}
+.bar,.cta,h2,h3,.date{text-transform:uppercase;font-weight:600}
+nav,.lang,footer{font-size:12px;letter-spacing:.12em}
+.lang{color:#87919f}
 button[aria-pressed=true]{color:white}
-#jogos{position:relative;isolation:isolate;display:grid;min-height:calc(100svh - 77px);padding:74px 0;background:linear-gradient(120deg,#081017,#192a38)}
-#jogos:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081017 0%,#081017 37%,transparent 67%),linear-gradient(0deg,#081017 0%,#081017 8%,transparent 24%),url(/assets/ostrov-hero.jpg) 70% 25%/cover no-repeat}
-.label,.steam{border:1px solid #886438;background:#d49b4b21;color:var(--amber)}
-.label{display:inline-block;font-size:11px;letter-spacing:.09em;padding:4px 10px;border-radius:5px}
-h1{font:400 clamp(60px,6.1vw,106px)/1.1 Arial;letter-spacing:.32em;color:#f1ecdf;margin:21px 0 10px -.04em}
-.date{font:clamp(15px,1.4vw,22px) monospace;letter-spacing:.055em;color:var(--amber);margin-bottom:32px}
-h2,h3{font-size:15px;letter-spacing:.035em}
-p{color:#bdc6ce}
-#jogos p{margin-top:10px;max-width:min(490px,42vw);text-shadow:0 1px 4px #070a0d}
-.actions{gap:14px;margin-top:34px}
-.cta{justify-content:center;gap:9px;padding:12px 21px;border-radius:7px;border:1px solid #465563;background:#101922bc;font-size:13px}
-.steam{color:#f5d8ae;border-color:var(--amber);background:#ad702748;box-shadow:0 0 24px #d49b4b20}
+main{align-self:center}
+h1{font:300 min(7.2vw,14vh)/1.1 "Segoe UI Light","Segoe UI",Arial,sans-serif;letter-spacing:.31em;margin-left:-.05em}
+.date{font:clamp(14px,1.22vw,23px) monospace;letter-spacing:.11em;color:var(--gold);margin:1.5vh 0 5vh}
+h2,h3{font-size:clamp(13px,1vw,18px);letter-spacing:.085em}
+p{color:#c4ccd4;max-width:min(39vw,54ch);margin-top:1vh;font-size:clamp(15px,1.1vw,20px);text-wrap:pretty}
+.actions{gap:14px;margin-top:4.5vh}
+.cta{justify-content:center;gap:10px;padding:14px 22px;border-radius:4px;border:1px solid #62717e;background:#10192280;font-size:12px;letter-spacing:.08em}
+.steam{color:#f5d8ae;border-color:#c99350;background:#ad702738;box-shadow:0 0 32px #d49b4b12}
 .steam svg{width:21px;height:21px}
-.bar .steam{padding:7px 12px;font-size:11px;color:var(--amber);border-color:#705334;background:#d49b4b20;box-shadow:none}
-.bar svg{width:15px;height:15px}
-.block{padding:34px 0;border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;counter-reset:card}
-article,figure{padding:18px;border:1px solid #283541;border-radius:9px;background:linear-gradient(115deg,#121c27,#0f151d);overflow:hidden}
-article svg{float:right;width:50px;stroke:currentColor;color:var(--amber);fill:none;margin:8px 0 8px 14px}
-h3{font-size:14px}
-h3:before{counter-increment:card;content:counter(card,decimal-leading-zero) ". ";color:var(--amber)}
-.block p,footer{font-size:14px;color:#aebac5;margin-top:6px}
-figure{padding:0;aspect-ratio:16/10;position:relative}
-figure img{width:100%;height:100%;object-fit:cover}
-figure.empty:after{content:attr(data-caption);position:absolute;inset:0;display:grid;place-items:center;font:12px monospace;letter-spacing:.15em;color:#99a7b2}
-footer a{color:var(--amber)}
-footer p{margin-bottom:12px}
-small{float:right}
-.lost{text-align:center;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:24px;background:radial-gradient(ellipse at top,#182634,#070a0d)}
-.lost h1{font:normal clamp(16px,3vw,38px) monospace;color:var(--amber);letter-spacing:.08em;margin:0}
-@media(max-width:1150px){.wrap{width:90%}.bar .steam{display:none}.grid{gap:10px}article svg{float:none;display:block;margin:0 0 14px}}
-@media(max-width:800px){
-.bar{flex-wrap:wrap;justify-content:space-between;gap:0;padding:10px 0}
-.brand{font-size:14px}.brand img{width:32px;height:32px}
-nav{order:3;width:100%;justify-content:space-between;font-size:11px;padding-top:8px;gap:4px}
-#jogos{padding:clamp(235px,62vw,370px) 0 44px;min-height:calc(100svh - 84px);background:#081017}
-#jogos:before{bottom:auto;height:clamp(310px,85vw,510px);background:linear-gradient(0deg,#081017 1%,transparent 48%),linear-gradient(90deg,#081017,transparent 28%),url(/assets/ostrov-hero.jpg) 100% 22%/max(162vw,540px) auto no-repeat}
-h1{font-size:14vw;letter-spacing:.27em;margin:14px 0 8px}
-#jogos p{max-width:none;font-size:15px}.date{margin-bottom:20px;font-size:14px}
-.actions{gap:8px;margin-top:22px;flex-wrap:wrap}.cta{padding:11px;font-size:11px}
-.grid{grid-template-columns:1fr}article svg{float:right;margin:10px 0 8px 14px}
-small{display:block;margin-top:16px}
+article{margin-top:3vh}
+h3,#estudio h2{color:var(--gold)}
+footer{height:9vh;color:#a2adb8;border-top:1px solid #ffffff21}
+small{text-transform:uppercase}
+#galeria{text-align:center}
+figure img{display:block;margin:2vh auto 0;max-width:100%;max-height:58dvh;box-shadow:0 0 60px #000a}
+body:has(#galeria:not([hidden])):before{filter:brightness(.22)}
+.lost{height:100%;display:grid;place-content:center;justify-items:center;gap:24px;text-align:center}
+body:has(.lost){display:block}
+.lost h1{font:normal clamp(16px,3vw,38px) monospace;color:var(--gold);letter-spacing:.08em;text-shadow:0 2px 10px #000}
+@media(max-aspect-ratio:1/1){
+:root{--edge:6vw}
+body:before{background:linear-gradient(0deg,#070c12 0%,#070c12 46%,transparent 68%,transparent 79%,#070c12 94%),url(/assets/ostrov-hero.jpg) right 0 top 6dvh/max(165vw,94dvh) auto no-repeat,#070c12}
+.bar{height:auto;flex-wrap:wrap;padding:2vh 0;row-gap:1.5vh}
+.brand{font-size:13px;gap:9px}
+nav{order:3;width:100%;justify-content:space-between;font-size:11px;text-shadow:0 1px 5px black}
+main{align-self:end;margin-bottom:4vh}
+h1{font-size:min(15vw,10dvh);letter-spacing:.26em}
+.date{margin:1vh 0 3vh;font-size:clamp(12px,3.4vw,18px)}
+p{max-width:100%;font-size:clamp(14px,1.9dvh,18px)}
+.actions{margin-top:3vh;gap:8px}
+.cta{padding:11px 9px;font-size:clamp(9px,2.6vw,13px);gap:6px}
+footer{font-size:10px;height:7vh}
+footer a:last-child{display:none}
+body:has(#sobre:not([hidden])):before{filter:brightness(.36)}
+main:has(#galeria:not([hidden])){align-self:center}
+}
+@media(max-height:550px){
+.bar{height:auto;padding:8px 0}
+.brand{font-size:11px;gap:6px}.brand img{width:30px}
+nav,.lang,footer{font-size:10px}
+.date{margin:3px 0 10px;font-size:12px}
+p{font-size:13px;line-height:1.3;max-width:55vw}
+h2,h3{font-size:11px}
+article{margin-top:6px}
+article p{max-width:75vw}
+#jogos h2{display:none}
+.actions{margin-top:12px}
+.cta{font-size:10px;padding:7px 10px}
+footer{height:30px}
+figure img{max-height:48dvh}
+body:has(#sobre:not([hidden])):before{filter:brightness(.25)}
+}
+@media(max-width:700px) and (orientation:landscape){
+:root{--edge:4vw}nav{gap:10px}.brand{letter-spacing:.05em}
+}
+@media(max-width:380px){
+.brand{font-size:11px}.cta{letter-spacing:0;padding:8px}
+p{max-width:100%}
 }
 
