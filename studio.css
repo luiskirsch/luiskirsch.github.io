@@ -5,7 +5,14 @@ body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1f
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:
 linear-gradient(0deg,#05090e 2%,#060b10ed 8%,transparent 32%,transparent 76%,#05090ec9),
 linear-gradient(90deg,#070c12 3%,#080e15 37%,transparent 65%),
-url(/assets/ostrov-hero.jpg) 70% 15%/cover no-repeat,radial-gradient(ellipse at 72% 28%,#394655,#070c12 65%)}
+var(--hero, url(/assets/ostrov-hero.jpg)) 70% 15%/cover no-repeat,radial-gradient(ellipse at 72% 28%,#394655,#070c12 65%)}
+/* Keep the right half unobscured on the game screen. */
+body:has(#jogos:not([hidden])):before{
+  background:
+    linear-gradient(90deg,#070c12 0%,#080e15 36.5%,transparent 50%),
+    var(--hero, url(/assets/ostrov-hero.jpg)) 70% 15%/cover no-repeat,
+    radial-gradient(ellipse at 72% 28%,#394655,#070c12 65%);
+}
 a,button{color:inherit;text-decoration:none}
 button{background:none;border:0;font:inherit;cursor:pointer;padding:7px}
 a[href]:hover,button:hover,[aria-current]{color:var(--gold)}
@@ -40,7 +47,14 @@ body:has(.lost){display:block}
 .lost h1{font:normal clamp(16px,3vw,38px) monospace;color:var(--gold);letter-spacing:.08em;text-shadow:0 2px 10px #000}
 @media(max-aspect-ratio:1/1){
 :root{--edge:6vw}
-body:before{background:linear-gradient(0deg,#070c12 0%,#070c12 46%,transparent 68%,transparent 79%,#070c12 94%),url(/assets/ostrov-hero.jpg) right 0 top 6dvh/max(165vw,94dvh) auto no-repeat,#070c12}
+body:before{background:linear-gradient(0deg,#070c12 0%,#070c12 46%,transparent 68%,transparent 79%,#070c12 94%),var(--hero, url(/assets/ostrov-hero.jpg)) right 0 top 6dvh/max(165vw,94dvh) auto no-repeat,#070c12}
+/* Portrait text is below the photograph. Fade only at that boundary. */
+body:has(#jogos:not([hidden])):before{
+  background:
+    linear-gradient(0deg,#070c12 0%,#070c12 44%,transparent 55%),
+    var(--hero, url(/assets/ostrov-hero.jpg)) right 0 top 6dvh/max(165vw,94dvh) auto no-repeat,
+    #070c12;
+}
 .bar{height:auto;flex-wrap:wrap;padding:2vh 0;row-gap:1.5vh}
 .brand{font-size:13px;gap:9px}
 nav{order:3;width:100%;justify-content:space-between;font-size:11px;text-shadow:0 1px 5px black}
