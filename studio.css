@@ -79,3 +79,9 @@ body:has(#sobre:not([hidden])):before{filter:brightness(.25)}
 p{max-width:100%}
 }
 
+#galeria figure img{width:min(100%,93dvh);max-height:58dvh;aspect-ratio:1.6;object-fit:contain}
+#frames{display:flex;align-items:center;justify-content:center;margin:1vh auto 0;gap:1vw}
+#frames button{color:var(--gold);font:24px/1 monospace;min-width:44px;min-height:44px}
+#frames button:hover{color:white}
+#frames output{width:min(58vw,310px);font:clamp(10px,1.1vw,13px) monospace;letter-spacing:.04em;text-transform:uppercase}
+@media(max-height:550px){#galeria figure img{max-height:42dvh;width:min(100%,67.2dvh)}}
