@@ -106,3 +106,12 @@ p{max-width:100%}
 #sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
 #sound:hover{color:var(--gold)}
 @media(max-width:400px),(max-height:400px){.lang button{padding-inline:4px}.tools{gap:0}#sound{width:34px;height:34px}.brand{letter-spacing:.08em}}
+body:has(#jogos:not([hidden]))::after{
+  content:"";
+  position:fixed;
+  inset:auto 0 0;
+  height:14dvh;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(to bottom,transparent,#05090e80);
+}
