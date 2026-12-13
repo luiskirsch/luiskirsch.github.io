@@ -66,7 +66,7 @@ if (panels.length) {
     target = (target + step + shots.length) % shots.length;
     const path = '/assets/' + shots[target][0] + '.jpg';
     figure.setAttribute('aria-busy', 'true');
-    for (const url of [path + '?v=10b4cee', path + '?retry=' + Date.now()]) {
+    for (const url of [path + (target === 1 ? '?v=62E69D0C70' : '?v=10b4cee'), path + '?retry=' + Date.now()]) {
       const image = new Image();
       image.src = url;
       try {
