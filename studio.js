@@ -42,7 +42,7 @@ if (panels.length) {
   showPanel();
   addEventListener('hashchange', showPanel);
   addEventListener('keydown', e => { if (e.key === 'Escape') location.hash = 'jogos'; });
-  const gallery = document.querySelector('figure img');
+  const figure = document.querySelector('figure');
   const frames = document.querySelector('#frames');
   const shots = [
     ['ostrov-hero', 'Posto Severny', 'Severny Outpost'],
@@ -51,18 +51,43 @@ if (panels.length) {
     ['shot-03', 'Escada do farol', 'Lighthouse stairs']
   ];
   let index = 0;
-  function displayShot(step = 0) {
-    index = (index + step + shots.length) % shots.length;
+  let target = 0;
+  let request = 0;
+  function caption() {
     const english = document.documentElement.lang === 'en';
-    const shot = shots[index];
-    gallery.src = '/assets/' + shot[0] + '.jpg';
-    gallery.alt = shot[english ? 2 : 1];
+    const gallery = figure.querySelector('img');
+    gallery.alt = shots[index][english ? 2 : 1];
     frames.querySelector('output').textContent = '0' + (index + 1) + ' / 04  ·  ' + gallery.alt;
     frames.querySelector('#prev').ariaLabel = english ? 'Previous' : 'Anterior';
     frames.querySelector('#next').ariaLabel = english ? 'Next' : 'Próxima';
   }
-  displayShot();
-  buttons.forEach(button => button.addEventListener('click', () => displayShot()));
+  async function displayShot(step) {
+    const id = ++request;
+    target = (target + step + shots.length) % shots.length;
+    const path = '/assets/' + shots[target][0] + '.jpg';
+    figure.setAttribute('aria-busy', 'true');
+    for (const url of [path + '?v=10b4cee', path + '?retry=' + Date.now()]) {
+      const image = new Image();
+      image.src = url;
+      try {
+        await image.decode();
+      } catch {
+        if (id !== request) return;
+        continue;
+      }
+      if (id !== request) return;
+      index = target;
+      figure.replaceChildren(image);
+      figure.removeAttribute('aria-busy');
+      caption();
+      return;
+    }
+    figure.removeAttribute('aria-busy');
+    frames.querySelector('output').textContent = document.documentElement.lang === 'en'
+      ? 'Image unavailable' : 'Imagem indisponível';
+  }
+  caption();
+  buttons.forEach(button => button.addEventListener('click', caption));
   frames.querySelector('#prev').onclick = () => displayShot(-1);
   frames.querySelector('#next').onclick = () => displayShot(1);
   addEventListener('keydown', event => {
@@ -71,8 +96,8 @@ if (panels.length) {
     if (event.key === 'ArrowRight') displayShot(1);
   });
   let start;
-  gallery.addEventListener('touchstart', e => { start = e.touches[0].clientX; });
-  gallery.addEventListener('touchend', e => {
+  figure.addEventListener('touchstart', e => { start = e.touches[0].clientX; });
+  figure.addEventListener('touchend', e => {
     const delta = e.changedTouches[0].clientX - start;
     if (Math.abs(delta) > 45) displayShot(delta < 0 ? 1 : -1);
   });
