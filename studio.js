@@ -45,7 +45,6 @@ if (panels.length) {
   const figure = document.querySelector('figure');
   const frames = document.querySelector('#frames');
   const shots = [
-    ['ostrov-hero', 'Posto Severny', 'Severny Outpost'],
     ['shot-01', 'Mesa de vigilância', 'Watch desk'],
     ['shot-02', 'Contato na neblina', 'Contact in the fog'],
     ['shot-03', 'Escada do farol', 'Lighthouse stairs']
@@ -57,7 +56,7 @@ if (panels.length) {
     const english = document.documentElement.lang === 'en';
     const gallery = figure.querySelector('img');
     gallery.alt = shots[index][english ? 2 : 1];
-    frames.querySelector('output').textContent = '0' + (index + 1) + ' / 04  ·  ' + gallery.alt;
+    frames.querySelector('output').textContent = '0' + (index + 1) + ' / 0' + shots.length + '  ·  ' + gallery.alt;
     frames.querySelector('#prev').ariaLabel = english ? 'Previous' : 'Anterior';
     frames.querySelector('#next').ariaLabel = english ? 'Next' : 'Próxima';
   }
@@ -66,7 +65,7 @@ if (panels.length) {
     target = (target + step + shots.length) % shots.length;
     const path = '/assets/' + shots[target][0] + '.jpg';
     figure.setAttribute('aria-busy', 'true');
-    for (const url of [path + (target === 1 ? '?v=41A3E8828D' : '?v=10b4cee'), path + '?retry=' + Date.now()]) {
+    for (const url of [path + (shots[target][0] === 'shot-01' ? '?v=41A3E8828D' : '?v=10b4cee'), path + '?retry=' + Date.now()]) {
       const image = new Image();
       image.src = url;
       try {
